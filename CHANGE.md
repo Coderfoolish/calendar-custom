@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2026-11-26
+
+- Bật core library desugaring cho `YearMonth` và `LocalDate` với `minSdk 24`.
+- Thêm bài kiểm thử trên thiết bị cho ngày nhuận và chuyển tháng qua năm mới.
+
 ## 2026-11-25
 
 - Thêm [AGENT.md](AGENT.md) hướng dẫn làm việc với dự án và cập nhật tài liệu.

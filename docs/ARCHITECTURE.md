@@ -21,7 +21,7 @@
 
 ### Quy tắc xử lý ngày
 
-- Biểu diễn tháng đang xem bằng `YearMonth` và ngày được chọn bằng `LocalDate`. Khi triển khai, kiểm tra cấu hình core library desugaring để hỗ trợ các API này trên Android 24–25.
+- Biểu diễn tháng đang xem bằng `YearMonth` và ngày được chọn bằng `LocalDate`. Module `app` bật core library desugaring để hỗ trợ các API này trên Android 24–25. Chạy `gradlew.bat :app:connectedDebugAndroidTest` với thiết bị hoặc emulator API 24 và 25 để xác minh.
 - Xác định ngày bắt đầu tuần theo quy ước locale và dùng cùng thứ tự cho hàng tiêu đề và lưới.
 - Xác định ngày hôm nay theo múi giờ của thiết bị. Giữ tháng hiển thị và ngày được chọn là hai phần trạng thái riêng để có thể duyệt tháng mà vẫn giữ lựa chọn.
 
