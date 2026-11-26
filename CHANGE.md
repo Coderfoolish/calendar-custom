@@ -2,6 +2,8 @@
 
 ## 2026-11-26
 
+- Lưu tháng đang xem và ngày đã chọn bằng `SavedStateHandle`. Kiểm thử luồng mở lịch, chọn ngày, chuyển tháng và tái tạo `MainActivity`.
+
 - Hiển thị `CalendarScreen` trong `MainActivity` với lưới tháng, nút chuyển tháng và dấu hiệu riêng cho hôm nay và ngày được chọn. Thêm kiểm thử Compose cho việc giữ ngày đã chọn khi chuyển tháng.
 
 - Bật core library desugaring cho `YearMonth` và `LocalDate` với `minSdk 24`.

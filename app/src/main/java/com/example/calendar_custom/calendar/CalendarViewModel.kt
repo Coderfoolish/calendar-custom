@@ -1,5 +1,6 @@
 package com.example.calendar_custom.calendar
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import java.time.LocalDate
 import java.time.YearMonth
@@ -14,30 +15,46 @@ internal data class CalendarUiState(
 )
 
 internal class CalendarViewModel(
-    private val currentDate: () -> LocalDate = { LocalDate.now() },
+    private val savedStateHandle: SavedStateHandle,
+    private val currentDate: () -> LocalDate,
 ) : ViewModel() {
+    constructor(savedStateHandle: SavedStateHandle) : this(savedStateHandle, { LocalDate.now() })
     private val mutableUiState = MutableStateFlow(
         currentDate().let { today ->
             CalendarUiState(
-                displayedMonth = YearMonth.from(today),
-                selectedDate = today,
+                displayedMonth = savedStateHandle.get<String>(DISPLAYED_MONTH)
+                    ?.let(YearMonth::parse) ?: YearMonth.from(today),
+                selectedDate = savedStateHandle.get<String>(SELECTED_DATE)
+                    ?.let(LocalDate::parse) ?: today,
                 today = today,
             )
         }
     )
     val uiState = mutableUiState.asStateFlow()
 
+    init {
+        val initialState = uiState.value
+        savedStateHandle[DISPLAYED_MONTH] = initialState.displayedMonth.toString()
+        savedStateHandle[SELECTED_DATE] = initialState.selectedDate.toString()
+    }
+
     fun moveMonth(offset: Long) {
-        mutableUiState.update { state ->
-            state.copy(displayedMonth = state.displayedMonth.plusMonths(offset))
-        }
+        val month = mutableUiState.value.displayedMonth.plusMonths(offset)
+        savedStateHandle[DISPLAYED_MONTH] = month.toString()
+        mutableUiState.update { it.copy(displayedMonth = month) }
     }
 
     fun selectDate(date: LocalDate) {
+        savedStateHandle[SELECTED_DATE] = date.toString()
         mutableUiState.update { it.copy(selectedDate = date) }
     }
 
     fun refreshToday() {
         mutableUiState.update { it.copy(today = currentDate()) }
+    }
+
+    private companion object {
+        const val DISPLAYED_MONTH = "displayedMonth"
+        const val SELECTED_DATE = "selectedDate"
     }
 }

@@ -28,4 +28,5 @@
 ### Kiểm thử khi triển khai
 
 - `MonthGridTest` kiểm thử tháng Hai năm thường và năm nhuận, chuyển tháng 12 sang tháng 1 và căn lưới theo tuần bắt đầu vào Chủ Nhật hoặc thứ Hai. Chạy `gradlew.bat :app:testDebugUnitTest`.
-- `CalendarScreenTest` kiểm tra hôm nay được chọn mặc định và ngày đã chọn được giữ khi chuyển sang tháng sau rồi quay lại. Chạy `gradlew.bat :app:connectedDebugAndroidTest` để chạy kiểm thử giao diện trên thiết bị.
+- `CalendarViewModel` lưu tháng hiển thị và ngày đã chọn dưới dạng chuỗi ISO trong `SavedStateHandle`. Khi được tạo lại, ViewModel khôi phục hai giá trị này và tính lại hôm nay theo múi giờ thiết bị. Unit test dùng một ViewModel mới với dữ liệu đã lưu để kiểm tra khôi phục.
+- `CalendarScreenTest` mở `MainActivity`, chọn ngày, chuyển tháng và tái tạo Activity. Bài kiểm thử xác nhận tháng đang xem và ngày đã chọn vẫn được giữ. Chạy `gradlew.bat :app:connectedDebugAndroidTest` để kiểm tra trên thiết bị.
