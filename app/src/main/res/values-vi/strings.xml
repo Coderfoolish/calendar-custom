@@ -1,0 +1,5 @@
+<resources>
+    <string name="calendar_previous_month">Tháng trước</string>
+    <string name="calendar_next_month">Tháng sau</string>
+    <string name="calendar_today_date">Hôm nay, %1$s</string>
+</resources>

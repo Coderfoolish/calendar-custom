@@ -2,6 +2,8 @@
 
 ## 2026-11-26
 
+- Hiển thị `CalendarScreen` trong `MainActivity` với lưới tháng, nút chuyển tháng và dấu hiệu riêng cho hôm nay và ngày được chọn. Thêm kiểm thử Compose cho việc giữ ngày đã chọn khi chuyển tháng.
+
 - Bật core library desugaring cho `YearMonth` và `LocalDate` với `minSdk 24`.
 - Thêm bài kiểm thử trên thiết bị cho ngày nhuận và chuyển tháng qua năm mới.
 - Thêm bộ tạo lưới tháng theo locale và unit test cho tháng Hai, chuyển năm và ngày đầu tuần.
