@@ -2,4 +2,16 @@
     <string name="calendar_previous_month">Tháng trước</string>
     <string name="calendar_next_month">Tháng sau</string>
     <string name="calendar_today_date">Hôm nay, %1$s</string>
+    <string name="event_heading">Sự kiện · %1$s</string>
+    <string name="event_empty">Chưa có sự kiện trong ngày này.</string>
+    <string name="event_add">Thêm sự kiện</string>
+    <string name="event_edit">Sửa</string>
+    <string name="event_delete">Xóa</string>
+    <string name="event_title">Tên sự kiện</string>
+    <string name="event_save">Lưu</string>
+    <string name="event_cancel">Hủy</string>
+    <string name="event_delete_prompt">Xóa sự kiện?</string>
+    <string name="event_load_error">Không thể tải sự kiện.</string>
+    <string name="event_write_error">Không thể lưu thay đổi. Hãy thử lại.</string>
 </resources>
+

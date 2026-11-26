@@ -3,4 +3,15 @@
     <string name="calendar_previous_month">Previous month</string>
     <string name="calendar_next_month">Next month</string>
     <string name="calendar_today_date">Today, %1$s</string>
+    <string name="event_heading">Events · %1$s</string>
+    <string name="event_empty">No events for this day.</string>
+    <string name="event_add">Add event</string>
+    <string name="event_edit">Edit</string>
+    <string name="event_delete">Delete</string>
+    <string name="event_title">Event title</string>
+    <string name="event_save">Save</string>
+    <string name="event_cancel">Cancel</string>
+    <string name="event_delete_prompt">Delete event?</string>
+    <string name="event_load_error">Could not load events.</string>
+    <string name="event_write_error">Could not save the change. Try again.</string>
 </resources>
