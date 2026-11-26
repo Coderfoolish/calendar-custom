@@ -22,10 +22,10 @@
 ### Quy tắc xử lý ngày
 
 - Biểu diễn tháng đang xem bằng `YearMonth` và ngày được chọn bằng `LocalDate`. Module `app` bật core library desugaring để hỗ trợ các API này trên Android 24–25. Chạy `gradlew.bat :app:connectedDebugAndroidTest` với thiết bị hoặc emulator API 24 và 25 để xác minh.
-- Xác định ngày bắt đầu tuần theo quy ước locale và dùng cùng thứ tự cho hàng tiêu đề và lưới.
+- `createMonthGrid(month, locale)` trả về thứ tự ngày trong tuần và các hàng gồm bảy ô. Ngày đầu tuần lấy từ `WeekFields.of(locale)`. Các ô ngoài tháng là `null`. Lưới chỉ có đủ số hàng để chứa các ngày trong tháng.
 - Xác định ngày hôm nay theo múi giờ của thiết bị. Giữ tháng hiển thị và ngày được chọn là hai phần trạng thái riêng để có thể duyệt tháng mà vẫn giữ lựa chọn.
 
 ### Kiểm thử khi triển khai
 
-- Kiểm thử phép tính lưới cho tháng Hai năm thường và năm nhuận, chuyển giữa tháng 12 và tháng 1, và các quy ước bắt đầu tuần khác nhau.
+- `MonthGridTest` kiểm thử tháng Hai năm thường và năm nhuận, chuyển tháng 12 sang tháng 1 và căn lưới theo tuần bắt đầu vào Chủ Nhật hoặc thứ Hai. Chạy `gradlew.bat :app:testDebugUnitTest`.
 - Kiểm thử giao diện khi chuyển tháng, chọn ngày và tái tạo màn hình.

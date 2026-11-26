@@ -4,6 +4,7 @@
 
 - Bật core library desugaring cho `YearMonth` và `LocalDate` với `minSdk 24`.
 - Thêm bài kiểm thử trên thiết bị cho ngày nhuận và chuyển tháng qua năm mới.
+- Thêm bộ tạo lưới tháng theo locale và unit test cho tháng Hai, chuyển năm và ngày đầu tuần.
 
 ## 2026-11-25
 
